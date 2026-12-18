@@ -31,12 +31,17 @@ Subscription businesses lose recurring revenue when customers cancel early or en
 
 ---
 
-## Key Findings *(Update with your query outputs)*
-* **Overall Churn & Revenue Impact:** **[X]%** overall churn rate (**[X]** churned customers), representing **$[X]** (**[X]%** of total spend) in lost revenue.
-* **Highest-Risk Plan:** **[Subscription Type] — [Contract Length]** experienced the highest churn rate at **[X]%**.
-* **Service & Payment Friction:** Customers with **5+ support calls** and **15+ days payment delay** churned at **[X]%**, compared to **[X]%** for low-friction, on-time payers.
-* **Critical Tenure Window:** The **[X–Y Months]** cohort accounted for **[X]%** of all customer exits.
+## Key Findings
+* **Data Quality & Scope (Validation Query):** Validated **64,374** customer records (**64,374** unique IDs) spanning a tenure range of **1–60 months**, with **0** null spend entries and **0** null churn flags, confirming a clean baseline for analysis.
+* **Overall Churn & Revenue Impact (Query 1):** Recorded an overall churn rate of **47.37%** (**30,493** churned customers), representing **15,836,117.00** (**45.47%** of total spend) in lost revenue.
+* **Plan & Contract Risk (Query 2):** **Monthly** contracts had the highest churn across all subscription tiers—led by **Basic — Monthly** at **52.11%** (**3,842** exits; **550.38** avg spend), followed by **Standard — Monthly** (**51.85%**) and **Premium — Monthly** (**50.87%**)—while **Premium — Quarterly** showed the lowest churn at **42.70%**.
+* **Service & Payment Friction Drivers (Query 3):** Customers in the **High Friction (5+ Calls) / Severe Delay (15+ Days)** tier churned at **84.12%** (**26,604** customers; **12,077,173.00** in lost revenue), compared to **2.78%** for **Low (0–1 Calls) / Minor Delay (1–14 Days)** and **5.25%** for **Low (0–1 Calls) / On Time** payers.
+* **High-Value Churned Accounts (Query 4):** Using `DENSE_RANK()`, isolated the highest-spend churned accounts per subscription tier (peaking at **1,000.00** in total spend for rank `1` accounts across **Basic**, including IDs `49372`, `45254`, `34224`, `36139`, and `41` with **5–10** support calls), creating a prioritized outreach list for retention teams.
+* **Critical Tenure Cohort (Query 5):** Long-tenure **25+ Months** customers posted the highest churn rate at **55.91%** (**23,331** of **41,727**) and drove **76.51%** of all customer exits, followed by **13–24 Months** (**11.63%** share; **31.42%** churn), **0–6 Months** (**6.38%** share; **34.06%** churn), and **7–12 Months** (**5.48%** share; **29.58%** churn).
+```[cite: 3, 4, 5, 6, 7, 8, 9, 10, 11]
 
+### Quick Note on Result 11 (Query 4)
+Because `DENSE_RANK()` assigns the same rank to tied `total_spend` values (for example, multiple customers spent `1000.00` or `999.00`), your query returned more than 10 rows per subscription tier—that is expected behavior and shows you understood how `DENSE_RANK()` handles ties in an interview. If you ever want strictly 10 rows per tier, you can mention `ROW_NUMBER()` as an alternative.
 ---
 
 ## Business Recommendations
